@@ -51,3 +51,17 @@ def test_async_not_found_status_stops_polling():
         assert exc.value.status_code == 404
 
     asyncio.run(run())
+
+
+def test_search_legacy_engine_is_accepted_and_not_sent():
+    import json
+
+    sent = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        sent.append(json.loads(request.content))
+        return httpx.Response(200, json={"success": True, "id": "j1", "url": "/api/search/j1"})
+
+    md = _client(httpx.MockTransport(handler))
+    md.search("python asyncio", engine="google", wait=False)
+    assert sent and "engine" not in sent[0]

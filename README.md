@@ -25,7 +25,7 @@ result = md.scrape("https://example.com")
 print(result["markdown"])
 
 # Search the web
-results = md.search("best web scraping tools 2025", engine="google", limit=5)
+results = md.search("best web scraping tools 2025", limit=5)
 
 # Extract structured data
 data = md.extract(
@@ -254,7 +254,6 @@ Web search with optional scraping of result pages.
 | `scrape_results` | bool | True | Scrape each result page |
 | `lang` | str | "en" | Language code |
 | `country` | str | "us" | Country code |
-| `engine` | str | "google" | "google", "bing", "duckduckgo", "all" |
 | `timeout` | int | 60 | Timeout in seconds |
 | `callback_url` | str | None | Webhook URL on completion |
 | `wait` | bool | True | Poll until complete |
@@ -262,7 +261,6 @@ Web search with optional scraping of result pages.
 ```python
 result = md.search(
     "open source web scraping frameworks",
-    engine="all",
     limit=10,
     scrape_results=True,
 )

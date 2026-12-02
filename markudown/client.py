@@ -363,7 +363,7 @@ class MarkUDown:
         lang: str = "en",
         country: str = "us",
         timeout: int = 60,
-        engine: Literal["google", "bing", "duckduckgo", "all"] = "google",
+        engine: Optional[str] = None,  # deprecated: ignored, the service picks the search source
         callback_url: Optional[str] = None,
         wait: bool = True,
     ) -> dict:
@@ -376,7 +376,6 @@ class MarkUDown:
             lang: Language code (e.g. "en", "pt").
             country: Country code (e.g. "us", "br").
             timeout: Request timeout in seconds.
-            engine: Search engine to use.
             callback_url: Webhook URL to notify on completion.
             wait: If True, poll until the job completes.
         """
@@ -387,7 +386,6 @@ class MarkUDown:
             "lang": lang,
             "country": country,
             "timeout": timeout,
-            "engine": engine,
         }
         if callback_url:
             body["callback_url"] = callback_url
@@ -942,7 +940,7 @@ class AsyncMarkUDown:
         lang: str = "en",
         country: str = "us",
         timeout: int = 60,
-        engine: Literal["google", "bing", "duckduckgo", "all"] = "google",
+        engine: Optional[str] = None,  # deprecated: ignored, the service picks the search source
         callback_url: Optional[str] = None,
         wait: bool = True,
     ) -> dict:
@@ -954,7 +952,6 @@ class AsyncMarkUDown:
             "lang": lang,
             "country": country,
             "timeout": timeout,
-            "engine": engine,
         }
         if callback_url:
             body["callback_url"] = callback_url
