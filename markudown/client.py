@@ -564,47 +564,6 @@ class MarkUDown:
             body["callback_url"] = callback_url
         return self._submit("smart-extract", body, wait)
 
-    # ── Rank ──────────────────────────────────────────────────────────────────
-
-    def rank(
-        self,
-        keyword: str,
-        domain: str,
-        *,
-        engine: Literal["google", "bing"] = "google",
-        lang: str = "en",
-        country: str = "us",
-        depth: int = 100,
-        timeout: int = 60,
-        callback_url: Optional[str] = None,
-        wait: bool = True,
-    ) -> dict:
-        """Check where a domain ranks for a keyword in search results.
-
-        Args:
-            keyword: Search keyword to check.
-            domain: Domain to find in the results (e.g. "example.com").
-            engine: Search engine to use.
-            lang: Language code.
-            country: Country code.
-            depth: How many results to scan (max 100).
-            timeout: Request timeout in seconds.
-            callback_url: Webhook URL to notify on completion.
-            wait: If True, poll until the job completes.
-        """
-        body: dict = {
-            "keyword": keyword,
-            "domain": domain,
-            "engine": engine,
-            "lang": lang,
-            "country": country,
-            "depth": depth,
-            "timeout": timeout,
-        }
-        if callback_url:
-            body["callback_url"] = callback_url
-        return self._submit("rank", body, wait)
-
     # ── Dataset ───────────────────────────────────────────────────────────────
 
     def dataset(
@@ -1066,34 +1025,6 @@ class AsyncMarkUDown:
         if callback_url:
             body["callback_url"] = callback_url
         return await self._submit("smart-extract", body, wait)
-
-    async def rank(
-        self,
-        keyword: str,
-        domain: str,
-        *,
-        engine: Literal["google", "bing"] = "google",
-        lang: str = "en",
-        country: str = "us",
-        depth: int = 100,
-        timeout: int = 60,
-        callback_url: Optional[str] = None,
-        wait: bool = True,
-    ) -> dict:
-        """Check where a domain ranks for a keyword in search results."""
-        body: dict = {
-            "keyword": keyword,
-            "domain": domain,
-            "engine": engine,
-            "lang": lang,
-            "country": country,
-            "depth": depth,
-            "timeout": timeout,
-        }
-        if callback_url:
-            body["callback_url"] = callback_url
-        return await self._submit("rank", body, wait)
-
     async def dataset(
         self,
         url: str,

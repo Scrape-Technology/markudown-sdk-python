@@ -65,3 +65,7 @@ def test_search_legacy_engine_is_accepted_and_not_sent():
     md = _client(httpx.MockTransport(handler))
     md.search("python asyncio", engine="google", wait=False)
     assert sent and "engine" not in sent[0]
+
+
+def test_rank_was_removed():
+    assert not hasattr(MarkUDown, "rank") and not hasattr(AsyncMarkUDown, "rank")

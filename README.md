@@ -350,23 +350,6 @@ result = md.smart_extract(
 
 ---
 
-### `rank(keyword, domain, **opts)` → dict
-
-Check where a domain ranks for a keyword in search results.
-
-```python
-result = md.rank(
-    keyword="web scraping api",
-    domain="scrapetechnology.com",
-    engine="google",
-    country="us",
-    depth=100,
-)
-print(result["data"]["position"])  # e.g. 4
-```
-
----
-
 ### `dataset(url, goal, **opts)` → dict
 
 Auto-paginate a listing page and extract all items as a structured dataset.
